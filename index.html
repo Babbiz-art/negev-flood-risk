@@ -50,7 +50,8 @@ label{font-size:13px;color:var(--mute)}
 .soilbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:6px}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
-.models{font-size:12px;color:var(--mute);margin-top:6px}
+.models{font-size:13px;color:var(--mute);margin-top:6px}
+.mt td small{color:var(--mute)}.mt .n{text-align:end;white-space:nowrap}
 .lay label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);min-height:30px}
 .lay{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
@@ -101,6 +102,9 @@ a{color:var(--acc)}
   <section id="result">
     <div class="dial"><b id="risk">–</b><div class="lbl"><span id="risklbl"></span><small id="risksub"></small></div></div>
     <div class="days" id="days"></div>
+    <h2>השוואת מקורות תחזית</h2>
+    <div class="models" id="agree"></div>
+    <div id="models"></div>
     <h2>גשם צפוי על האגן (שעתי)</h2>
     <div class="fig"><svg id="chart"></svg></div>
     <div class="legend"><span><i style="background:#3b8cff"></i>חציון ההרצות</span><span><i style="background:#f39a2b"></i>אחוזון 90</span><span><i style="background:#ffffff55"></i>עכשיו</span></div>
@@ -108,14 +112,17 @@ a{color:var(--acc)}
     <h2>פני השטח באגן</h2>
     <div class="soilbar" id="soilbar"></div>
     <div class="legend"><span><i style="background:#e0a040"></i>לס (מתקרם)</span><span><i style="background:#9b7fd0"></i>סלע / קרקע רדודה</span><span><i style="background:#4cc9a6"></i>סחף וחצץ</span></div>
-    <div class="models" id="models"></div>
+
     <div class="links" id="links"></div>
   </section>
 
   <h2>שכבות</h2>
   <div class="lay">
     <label><input type="checkbox" data-layer="streams" checked> נחלים</label>
-    <label><input type="checkbox" data-layer="arrows" checked> חיצי זרימה</label>
+    <label><input type="checkbox" data-layer="places" checked> שמות יישובים</label>
+    <label><input type="checkbox" data-layer="roads" checked> כבישים</label>
+    <label><input type="checkbox" data-layer="bigarrows" checked> חיצי כיוון בנחלים</label>
+    <label><input type="checkbox" data-layer="arrows"> חיצי מדרון</label>
     <label><input type="checkbox" data-layer="contours" checked> קווי גובה</label>
     <label><input type="checkbox" data-layer="hillshade" checked> תבליט</label>
     <label><input type="checkbox" data-layer="basin" checked> אגן היקוות</label>
@@ -123,6 +130,14 @@ a{color:var(--acc)}
     <label><input type="checkbox" id="terrain"> תלת־ממד</label>
     <label><select id="base" aria-label="מפת רקע"><option value="sat">לוויין</option><option value="topo">טופוגרפית</option></select></label>
   </div>
+
+  <h2>עיצוב קווי גובה</h2>
+  <div class="row">
+    <label for="ccol">צבע</label><input id="ccol" type="color" value="#ffe9b8" style="width:48px;height:36px;padding:2px;background:#0a1430;border:1px solid var(--line);border-radius:8px">
+    <button data-cc="#ffe9b8">בהיר</button><button data-cc="#1a1208">כהה</button><button data-cc="#ff4d4d">אדום</button>
+  </div>
+  <div class="row" style="margin-top:6px"><label for="cop">עוצמה</label><input id="cop" type="range" min="0.1" max="1" step="0.05" value="0.7" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><label for="cwid">עובי</label><input id="cwid" type="range" min="0.5" max="3" step="0.25" value="1" style="flex:1"></div>
 
   <details>
     <summary>הגדרות מתקדמות</summary>
@@ -140,7 +155,7 @@ a{color:var(--acc)}
   </details>
 
   <div class="disc">
-    <b>חשוב:</b> המספר הוא מדד סיכון שמבוסס על אחוז הרצות התחזית (ECMWF, ICON, GFS דרך Open-Meteo) שבהן הגשם על האגן עובר את סף הנגר של הקרקע. הוא עדיין לא מכויל מול שיטפונות עבר ולכן אינו הסתברות מדויקת. מודל הגובה הוא ברזולוציה של כ־30 מ׳, ולכן ערוצים צרים מאוד עשויים להיות מוזזים או חסרים. אין להסתמך עליו לבטיחות: בדוק תמיד את אזהרות השירות המטאורולוגי, ואל תיכנס לערוץ כשיש גשם באגן שמעליך.
+    <b>חשוב:</b> המספר הוא מדד סיכון שמבוסס על ממוצע אחוז הרצות התחזית של שישה מודלי אנסמבל (ECMWF, AIFS, ICON, GFS, המטאורולוגיה הבריטית והקנדית, דרך Open-Meteo), ומושווה לארבעה מודלים מפורטים שבהן הגשם על האגן עובר את סף הנגר של הקרקע. הוא עדיין לא מכויל מול שיטפונות עבר ולכן אינו הסתברות מדויקת. מודל הגובה הוא ברזולוציה של כ־30 מ׳, ולכן ערוצים צרים מאוד עשויים להיות מוזזים או חסרים. אין להסתמך עליו לבטיחות: בדוק תמיד את אזהרות השירות המטאורולוגי, ואל תיכנס לערוץ כשיש גשם באגן שמעליך.
   </div>
 </aside>
 <div id="map"><div id="drawtip"></div></div>
@@ -266,14 +281,14 @@ function run(p) {
   var segs = [];
   for (i = 0; i < N; i++) {
     if (!stream[i] || usc[i] === 1) continue;
-    var pts = [lon(i % W), lat((i / W) | 0)], cur = i, guard = 0;
+    var pts = [lon(i % W), lat((i / W) | 0)], cur = i, guard = 0, aEnd = acc[i];
     while (guard++ < N) {
       d = down(cur); if (d < 0) break;
       pts.push(lon(d % W), lat((d / W) | 0));
       if (!stream[d] || usc[d] !== 1) break;
-      cur = d;
+      cur = d; aEnd = acc[cur];
     }
-    segs.push({ o: ord[i], a: acc[i] * cellA / 1e6, c: pts });
+    segs.push({ o: ord[i], a: aEnd * cellA / 1e6, c: pts });
   }
 
   // ---- 7. Downstream path from the drawn area ----
@@ -282,6 +297,19 @@ function run(p) {
     cur = outCell; var dp = [lon(cur % W), lat((cur / W) | 0)], g2 = 0;
     while (g2++ < N) { d = down(cur); if (d < 0) break; dp.push(lon(d % W), lat((d / W) | 0)); cur = d; }
     downPath = dp;
+  }
+
+  // ---- 7b. Big channel arrows: one per block, on the main channel, pointing along the flow ----
+  var chanArrows = [], minA = Math.max(T * 10, 1e6 / cellA);
+  var B = Math.max(25, Math.ceil(Math.sqrt(basinCells / 160)));
+  for (var ay = 0; ay < H; ay += B) for (var ax = 0; ax < W; ax += B) {
+    var bestI = -1, bestA = minA;
+    for (y = ay; y < Math.min(H, ay + B); y++) for (x = ax; x < Math.min(W, ax + B); x++) { i = y * W + x; if (stream[i] && acc[i] > bestA) { bestA = acc[i]; bestI = i; } }
+    if (bestI < 0) continue;
+    var e2 = bestI, st = 0; while (st < 20) { d = down(e2); if (d < 0) break; e2 = d; st++; }
+    if (st < 6) continue;
+    var vx = (e2 % W) - (bestI % W), vy = ((e2 / W) | 0) - ((bestI / W) | 0);
+    chanArrows.push([lon(bestI % W), lat((bestI / W) | 0), Math.atan2(vx, -vy) * 180 / Math.PI, bestA * cellA / 1e6]);
   }
 
   // ---- 8. Flow-direction arrow field ----
@@ -320,7 +348,7 @@ function run(p) {
     flowLen: Math.max(0, maxD - minMaskD), outletAcc: maxMaskAcc * cellA / 1e6,
     soilFrac: counts.map(function (v) { return basinCells ? v / basinCells : 0; }),
     meanElev: basinCells ? elevSum / basinCells : 0, meanSlope: basinCells ? slopeSum / basinCells : 0,
-    streamKm2Used: T * cellA / 1e6, maxOrd: maxOrd, segs: segs, downPath: downPath, arrows: arrows, samples: samples,
+    streamKm2Used: T * cellA / 1e6, maxOrd: maxOrd, segs: segs, downPath: downPath, arrows: arrows, chanArrows: chanArrows, samples: samples,
     crop: { x0: bx0, y0: by0, w: cw, h: ch, tl: [lon(bx0 - 0.5), lat(by0 - 0.5)], br: [lon(bx1 + 0.5), lat(by1 + 0.5)] },
     basinImg: basinImg, soilImg: soilImg
   };
@@ -410,13 +438,13 @@ const warn = t => { warnEl.style.display = t ? 'block' : 'none'; warnEl.textCont
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------- settings (remembered) ----------
-const SETTINGS = ['sthr', 'kfac', 'tflow', 'tbig', 'ia0', 'f0', 'ia1', 'f1', 'ia2', 'f2', 'radius'];
+const SETTINGS = ['ccol', 'cop', 'cwid', 'sthr', 'kfac', 'tflow', 'tbig', 'ia0', 'f0', 'ia1', 'f1', 'ia2', 'f2', 'radius'];
 const DEFAULTS = {};
 SETTINGS.forEach(id => { DEFAULTS[id] = $('#' + id).value; });
 try { const s = JSON.parse(localStorage.getItem('floodSettings') || '{}'); SETTINGS.forEach(id => { if (s[id] != null) $('#' + id).value = s[id]; }); } catch (e) {}
 const saveSettings = () => { try { const o = {}; SETTINGS.forEach(id => o[id] = $('#' + id).value); localStorage.setItem('floodSettings', JSON.stringify(o)); } catch (e) {} };
 SETTINGS.forEach(id => $('#' + id).addEventListener('change', saveSettings));
-$('#reset').addEventListener('click', () => { SETTINGS.forEach(id => { if (id !== 'radius') $('#' + id).value = DEFAULTS[id]; }); saveSettings(); });
+$('#reset').addEventListener('click', () => { SETTINGS.forEach(id => { if (id !== 'radius' && id[0] !== 'c') $('#' + id).value = DEFAULTS[id]; }); saveSettings(); });
 const num = id => parseFloat($('#' + id).value);
 
 // ---------- map ----------
@@ -431,6 +459,8 @@ const map = new maplibregl.Map({
     sources: {
       sat: { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' },
       topo: { type: 'raster', tileSize: 256, maxzoom: 17, tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png', 'https://b.tile.opentopomap.org/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap, SRTM · OpenTopoMap (CC-BY-SA)' },
+      roads: { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], attribution: 'Roads © Esri' },
+      places: { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'], attribution: 'Places © Esri' },
       dem: { type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 14, tiles: [DEM_URL], attribution: 'Elevation: AWS Terrain Tiles (SRTM 30 m)' },
       dem3d: { type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 14, tiles: [DEM_URL] },
       contours: { type: 'vector', maxzoom: 15, tiles: [demSource.contourProtocolUrl({ thresholds: { 9: [100, 500], 10: [50, 250], 11: [50, 250], 12: [20, 100], 13: [10, 50], 14: [10, 50] }, elevationKey: 'ele', levelKey: 'level', contourLayer: 'contours' })] }
@@ -468,18 +498,27 @@ function chevron(color, size) {
 }
 
 map.on('load', () => {
+  setTimeout(() => document.querySelectorAll('[data-layer]').forEach(applyLayer), 0);
   map.addImage('arrow', arrowImage('#bfefff', 32), { pixelRatio: 2 });
   map.addImage('chev', chevron('#ffffff', 24), { pixelRatio: 2 });
-  for (const id of ['streams', 'arrows', 'draw', 'drawpts', 'downpath']) map.addSource(id, { type: 'geojson', data: EMPTY });
+  map.addImage('bigarrow', arrowImage('#ffd23f', 64), { pixelRatio: 2 });
+  map.addLayer({ id: 'roads', type: 'raster', source: 'roads', paint: { 'raster-opacity': 0.9 } });
+  for (const id of ['streams', 'arrows', 'bigarrows', 'draw', 'drawpts', 'downpath']) map.addSource(id, { type: 'geojson', data: EMPTY });
   const W = (o, a, b) => ['interpolate', ['linear'], ['zoom'], 8, ['*', a, o], 14, ['*', b, o]];
-  const ordW = ['min', ['get', 'o'], 7];
+  // width and colour follow the contributing area (km²): more water -> thicker, deeper blue
+  const LNA = ['ln', ['max', ['get', 'a'], 0.01]];
+  const ordW = ['interpolate', ['linear'], LNA, -3, 0.8, 0, 1.6, 2.3, 2.8, 4.6, 4.6, 6.9, 7.5];
   // order groups appear progressively as you zoom in
-  [[4, 0], [3, 9.3], [2, 10.8], [1, 12]].forEach(([o, mz]) => {
-    const f = o === 4 ? ['>=', ['get', 'o'], 4] : ['==', ['get', 'o'], o];
+  // visibility by drained area (km²): big channels always, small gullies as you zoom in
+  [[4, 0, 1, 1e9], [3, 9.5, 0.2, 1], [2, 11, 0.08, 0.2], [1, 12, 0, 0.08]].forEach(([o, mz, lo, hi]) => {
+    const f = ['all', ['>=', ['get', 'a'], lo], ['<', ['get', 'a'], hi]];
     map.addLayer({ id: 'streams-' + o, type: 'line', source: 'streams', minzoom: mz, filter: f, layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': ['interpolate', ['linear'], ['get', 'o'], 1, '#9be7ff', 3, '#38b6ff', 5, '#1e6bff', 7, '#2a2bd8'], 'line-width': W(ordW, 0.35, 1.3), 'line-opacity': 0.95 } });
+      paint: { 'line-color': ['interpolate', ['linear'], LNA, -3, '#a8ecff', 0, '#4cc3ff', 2.3, '#2385ff', 4.6, '#1e4fff', 6.9, '#3a1fd0'], 'line-width': W(ordW, 0.45, 1.4), 'line-opacity': 0.95 } });
   });
-  map.addLayer({ id: 'streams-dir', type: 'symbol', source: 'streams', minzoom: 12.5, filter: ['>=', ['get', 'o'], 2],
+  map.addLayer({ id: 'bigarrows', type: 'symbol', source: 'bigarrows',
+    layout: { 'icon-image': 'bigarrow', 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': false, 'icon-padding': 6,
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 8, ['interpolate', ['linear'], LNA, 0, 0.5, 6.9, 1.0], 14, ['interpolate', ['linear'], LNA, 0, 0.9, 6.9, 1.6]] } });
+  map.addLayer({ id: 'streams-dir', type: 'symbol', source: 'streams', minzoom: 13.5, filter: ['>=', ['get', 'a'], 0.2],
     layout: { 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'chev', 'icon-size': 0.7, 'icon-allow-overlap': true } });
   map.addLayer({ id: 'downpath', type: 'line', source: 'downpath', paint: { 'line-color': '#ff5a7a', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
   map.addLayer({ id: 'arrows', type: 'symbol', source: 'arrows',
@@ -487,11 +526,12 @@ map.on('load', () => {
     paint: { 'icon-opacity': ['interpolate', ['linear'], ['get', 'm'], 0.25, 0.45, 0.8, 0.95] } });
   map.addLayer({ id: 'draw-fill', type: 'fill', source: 'draw', paint: { 'fill-color': '#f7e463', 'fill-opacity': 0.12 } });
   map.addLayer({ id: 'draw-line', type: 'line', source: 'draw', paint: { 'line-color': '#f7e463', 'line-width': 2.5 } });
+  map.addLayer({ id: 'places', type: 'raster', source: 'places' });
   map.addLayer({ id: 'draw-pts', type: 'circle', source: 'drawpts', paint: { 'circle-radius': 4, 'circle-color': '#f7e463', 'circle-stroke-color': '#000', 'circle-stroke-width': 1 } });
 });
 
 // ---------- layer toggles ----------
-const LAYERS = { streams: ['streams-1', 'streams-2', 'streams-3', 'streams-4', 'streams-dir', 'downpath'], arrows: ['arrows'], contours: ['contours-minor', 'contours-major'], hillshade: ['hillshade'], basin: ['basin'], soil: ['soil'] };
+const LAYERS = { streams: ['streams-1', 'streams-2', 'streams-3', 'streams-4', 'streams-dir', 'downpath'], arrows: ['arrows'], bigarrows: ['bigarrows'], roads: ['roads'], places: ['places'], contours: ['contours-minor', 'contours-major'], hillshade: ['hillshade'], basin: ['basin'], soil: ['soil'] };
 function applyLayer(cb) { (LAYERS[cb.dataset.layer] || []).forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', cb.checked ? 'visible' : 'none'); }); }
 document.querySelectorAll('[data-layer]').forEach(cb => cb.addEventListener('change', () => applyLayer(cb)));
 $('#base').addEventListener('change', e => { const t = e.target.value === 'topo'; map.setLayoutProperty('sat', 'visibility', t ? 'none' : 'visible'); map.setLayoutProperty('topo', 'visibility', t ? 'visible' : 'none'); });
@@ -499,6 +539,18 @@ $('#terrain').addEventListener('change', e => {
   if (e.target.checked) { map.setTerrain({ source: 'dem3d', exaggeration: 1.6 }); map.easeTo({ pitch: 60 }); }
   else { map.setTerrain(null); map.easeTo({ pitch: 0 }); }
 });
+
+// ---------- contour style ----------
+function contourStyle() {
+  const c = $('#ccol').value, op = +$('#cop').value, w = +$('#cwid').value;
+  if (!map.getLayer('contours-major')) return;
+  map.setPaintProperty('contours-minor', 'line-color', c); map.setPaintProperty('contours-major', 'line-color', c);
+  map.setPaintProperty('contours-minor', 'line-opacity', op * 0.55); map.setPaintProperty('contours-major', 'line-opacity', op);
+  map.setPaintProperty('contours-minor', 'line-width', 0.6 * w); map.setPaintProperty('contours-major', 'line-width', 1.3 * w);
+}
+['ccol', 'cop', 'cwid'].forEach(id => $('#' + id).addEventListener('input', () => { contourStyle(); saveSettings(); }));
+document.querySelectorAll('[data-cc]').forEach(b => b.addEventListener('click', () => { $('#ccol').value = b.dataset.cc; contourStyle(); saveSettings(); }));
+map.on('load', contourStyle);
 
 // ---------- drawing ----------
 let mode = null, pts = [], area = null, circleCenter = null;
@@ -647,6 +699,7 @@ function drawTerrain(res) {
   setImageLayer('soil', rasterToURL(res.soilImg, res.crop.w, res.crop.h, v => SOILC[v] || null), res.crop, 1, $('[data-layer=soil]').checked);
   const feats = res.segs.map(s => { const c = []; for (let i = 0; i < s.c.length; i += 2) c.push([s.c[i], s.c[i + 1]]); return { type: 'Feature', properties: { o: s.o, a: +s.a.toFixed(2) }, geometry: { type: 'LineString', coordinates: c } }; });
   map.getSource('streams').setData({ type: 'FeatureCollection', features: feats });
+  map.getSource('bigarrows').setData({ type: 'FeatureCollection', features: res.chanArrows.map(a => ({ type: 'Feature', properties: { b: a[2], a: a[3] }, geometry: { type: 'Point', coordinates: [a[0], a[1]] } })) });
   map.getSource('arrows').setData({ type: 'FeatureCollection', features: res.arrows.map(a => ({ type: 'Feature', properties: { b: a[2], m: a[3] }, geometry: { type: 'Point', coordinates: [a[0], a[1]] } })) });
   const dp = []; for (let i = 0; i < res.downPath.length; i += 2) dp.push([res.downPath[i], res.downPath[i + 1]]);
   map.getSource('downpath').setData(dp.length > 1 ? { type: 'Feature', geometry: { type: 'LineString', coordinates: dp } } : EMPTY);
@@ -654,13 +707,20 @@ function drawTerrain(res) {
   map.fitBounds([res.crop.tl, res.crop.br], { padding: 40, duration: 900, pitch: map.getPitch() });
 }
 function clearResults() {
-  ['streams', 'arrows', 'downpath'].forEach(s => map.getSource(s) && map.getSource(s).setData(EMPTY));
+  ['streams', 'arrows', 'bigarrows', 'downpath'].forEach(s => map.getSource(s) && map.getSource(s).setData(EMPTY));
   ['basin', 'soil'].forEach(id => { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); });
   $('#result').style.display = 'none'; warn(''); setStatus('', 0);
 }
 
 // ---------- forecasts (Open-Meteo ensemble) ----------
-const MODELS = [['ecmwf_ifs025', 'ECMWF ENS'], ['icon_seamless', 'DWD ICON-EPS'], ['gfs_seamless', 'NOAA GFS ENS']];
+// Ensembles give the probability; high-resolution deterministic runs are a cross-check.
+const MODELS = [
+  ['ens', 'ecmwf_ifs025', 'ECMWF ENS (אירופה)'], ['ens', 'ecmwf_aifs025', 'ECMWF AIFS (בינה מלאכותית)'],
+  ['ens', 'icon_seamless', 'ICON-EPS (גרמניה)'], ['ens', 'gfs_seamless', 'GFS ENS (ארה״ב)'],
+  ['ens', 'ukmo_global_ensemble_20km', 'MOGREPS-G (בריטניה)'], ['ens', 'gem_global', 'GEPS (קנדה)'],
+  ['det', 'ecmwf_ifs', 'ECMWF HRES 9 ק״מ'], ['det', 'icon_eu', 'ICON-EU 7 ק״מ'],
+  ['det', 'ukmo_global_deterministic_10km', 'UKMO 10 ק״מ'], ['det', 'meteofrance_arpege_world', 'ARPEGE (צרפת)']
+];
 function israelNowKey() {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
   const g = t => f.find(p => p.type === t).value; return `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:00`;
@@ -668,9 +728,10 @@ function israelNowKey() {
 async function fetchEnsembles(points) {
   const la = points.map(p => p[1].toFixed(4)).join(','), lo = points.map(p => p[0].toFixed(4)).join(',');
   const out = [];
-  await Promise.all(MODELS.map(async ([m, name]) => {
+  await Promise.all(MODELS.map(async ([kind, m, name]) => {
     try {
-      const url = (a, b) => `https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${a}&longitude=${b}&hourly=precipitation&models=${m}&past_days=3&forecast_days=7&timezone=Asia%2FJerusalem`;
+      const host = kind === 'ens' ? 'https://ensemble-api.open-meteo.com/v1/ensemble' : 'https://api.open-meteo.com/v1/forecast';
+      const url = (a, b) => `${host}?latitude=${a}&longitude=${b}&hourly=precipitation&models=${m}&past_days=3&forecast_days=7&timezone=Asia%2FJerusalem`;
       let r = await fetch(url(la, lo));
       if (!r.ok && points.length > 1) r = await fetch(url(points[0][1].toFixed(4), points[0][0].toFixed(4)));
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -678,8 +739,9 @@ async function fetchEnsembles(points) {
       const time = j[0].hourly.time, keys = Object.keys(j[0].hourly).filter(k => k.startsWith('precipitation'));
       // basin-average series per member
       const members = keys.map(k => time.map((_, t) => { let s = 0, n = 0; for (const loc of j) { const v = loc.hourly[k][t]; if (v != null) { s += v; n++; } } return n ? s / n : 0; }));
-      out.push({ model: m, name, time, members });
-    } catch (e) { out.push({ model: m, name, error: String(e.message || e) }); }
+      if (!members.length || !time.length) throw new Error('no data');
+      out.push({ kind, model: m, name, time, members });
+    } catch (e) { out.push({ kind, model: m, name, error: String(e.message || e) }); }
   }));
   return out;
 }
@@ -708,7 +770,7 @@ function riskWord(p) { return p < 15 ? 'נמוך' : p < 35 ? 'בינוני' : p 
 
 function assess(terr, ens) {
   const K = num('kfac'), tFlow = num('tflow'), tBig = num('tbig'), nowKey = israelNowKey();
-  const ok = ens.filter(e => !e.error);
+  const ok = ens.filter(e => !e.error && e.kind === 'ens'), det = ens.filter(e => !e.error && e.kind === 'det');
   if (!ok.length) return null;
   const perModel = [], days = {}, chartRows = [];
   let anteAll = [], tcH = Math.max(0.5, terr.flowLen / 2.5 / 3600);
@@ -728,7 +790,8 @@ function assess(terr, ens) {
       for (const d in dsum) { dayHit[d] = dayHit[d] || [0, 0]; dayHit[d][1]++; if (dsum[d] >= tFlow) dayHit[d][0]++; }
     });
     const n = e.members.length;
-    perModel.push({ name: e.name, n, flow: 100 * flow72 / n, big: 100 * big72 / n });
+    const r72s = e.members.map(P => { let s = 0; for (let t = nowIdx; t < Math.min(P.length, nowIdx + 72); t++) s += P[t]; return s; });
+    perModel.push({ kind: 'ens', name: e.name, n, flow: 100 * flow72 / n, big: 100 * big72 / n, rain: quant(r72s, 0.5), rain90: quant(r72s, 0.9) });
     for (const d in dayHit) { days[d] = days[d] || []; days[d].push(100 * dayHit[d][0] / dayHit[d][1]); }
     // hourly chart rows from this model's members
     for (let t = nowIdx; t < Math.min(e.time.length, nowIdx + 168); t++) {
@@ -737,9 +800,16 @@ function assess(terr, ens) {
   }
   const risk = perModel.reduce((s, m) => s + m.flow, 0) / perModel.length;
   const bigRisk = perModel.reduce((s, m) => s + m.big, 0) / perModel.length;
+  const spread = perModel.length > 1 ? Math.max(...perModel.map(m => m.flow)) - Math.min(...perModel.map(m => m.flow)) : 0;
+  const detRows = det.map(e => {
+    let nowIdx = e.time.indexOf(nowKey); if (nowIdx < 0) nowIdx = Math.max(0, e.time.findIndex(t => t > nowKey));
+    const P = e.members[0], { R } = simulate(P, nowIdx, terr.soilFrac, K);
+    let rain = 0, r72 = 0, peak = 0; for (let t = nowIdx; t < Math.min(P.length, nowIdx + 72); t++) { rain += P[t]; r72 += R[t]; peak = Math.max(peak, P[t]); }
+    return { kind: 'det', name: e.name, rain, peak, runoff: r72, flow: r72 >= tFlow, big: r72 >= tBig };
+  });
   const dayList = Object.keys(days).sort().slice(0, 7).map(d => ({ d, p: days[d].reduce((a, b) => a + b, 0) / days[d].length }));
   const rain72 = ok.flatMap(e => { let i0 = e.time.indexOf(nowKey); if (i0 < 0) i0 = 0; return e.members.map(P => { let s = 0; for (let t = i0; t < Math.min(P.length, i0 + 72); t++) s += P[t]; return s; }); });
-  return { risk, bigRisk, perModel, dayList, chartRows, ante: quant(anteAll, 0.5), rainMed: quant(rain72, 0.5), rain90: quant(rain72, 0.9), q90: quant(peakQ, 0.9), tcH, failed: ens.filter(e => e.error) };
+  return { risk, bigRisk, spread, detRows, perModel, dayList, chartRows, ante: quant(anteAll, 0.5), rainMed: quant(rain72, 0.5), rain90: quant(rain72, 0.9), q90: quant(peakQ, 0.9), tcH, failed: ens.filter(e => e.error) };
 }
 
 // ---------- rendering results ----------
@@ -773,7 +843,13 @@ function renderResults(terr, a) {
   $('#risklbl').textContent = 'סיכון לזרימה ב־72 השעות הקרובות: ' + riskWord(r);
   $('#risksub').textContent = `שיטפון משמעותי (נגר מעל ${num('tbig')} מ״מ): ${Math.round(a.bigRisk)}% מההרצות`;
   $('#days').innerHTML = a.dayList.map(({ d, p }) => { const dt = new Date(d + 'T12:00:00'); const v = Math.round(p); return `<div>${DAYN[dt.getDay()]} ${dt.getDate()}/${dt.getMonth() + 1}<span style="background:${riskColor(v)}">${v}%</span></div>`; }).join('');
-  $('#models').innerHTML = a.perModel.map(m => `${esc(m.name)}: ${Math.round(m.flow)}% (${m.n} הרצות)`).join(' · ') + (a.failed.length ? ' · לא זמין: ' + a.failed.map(f => esc(f.name)).join(', ') : '');
+  const agree = a.spread < 15 ? ['גבוהה', '#3fbf6f'] : a.spread < 35 ? ['בינונית', '#f7e463'] : ['נמוכה', '#f39a2b'];
+  const detAgree = a.detRows.length ? `${a.detRows.filter(d => d.flow).length} מתוך ${a.detRows.length} המודלים המפורטים צופים זרימה` : '';
+  $('#agree').innerHTML = `הסכמה בין המקורות: <b style="color:${agree[1]}">${agree[0]}</b> (פער ${Math.round(a.spread)} נקודות)${detAgree ? ' · ' + detAgree : ''}`;
+  $('#models').innerHTML = '<table class="mt"><thead><tr><th>מקור</th><th>גשם 72 ש׳</th><th>סיכון</th></tr></thead><tbody>' +
+    a.perModel.map(m => `<tr><td>${esc(m.name)}<small> · ${m.n} הרצות</small></td><td class="n">${fmt(m.rain, 1)}–${fmt(m.rain90, 1)} מ״מ</td><td class="n" style="color:${riskColor(m.flow)}">${Math.round(m.flow)}%</td></tr>`).join('') +
+    a.detRows.map(d => `<tr><td>${esc(d.name)}<small> · מפורט</small></td><td class="n">${fmt(d.rain, 1)} מ״מ</td><td class="n" style="color:${d.big ? '#e8452c' : d.flow ? '#f39a2b' : '#3fbf6f'}">${d.big ? 'שיטפון' : d.flow ? 'זרימה' : 'אין'}</td></tr>`).join('') +
+    '</tbody></table>' + (a.failed.length ? `<p class="hint">לא זמינים כרגע: ${a.failed.map(f => esc(f.name)).join(', ')}</p>` : '');
   drawChart(a.chartRows);
 }
 let chartRowsLast = null;
